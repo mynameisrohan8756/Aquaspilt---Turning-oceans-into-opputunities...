@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AquaSplit – Turning Oceans into Opportunities</title>
+  <meta name="description" content="AquaSplit • Turning oceans into opportunities. Project website with problem statement, solution, features, real-time info, downloads, team & supporters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#ECFEFF', 100: '#CFFAFE', 200: '#A5F3FC', 300: '#67E8F9', 400: '#22D3EE',
+              500: '#06B6D4', 600: '#0891B2', 700: '#0E7490', 800: '#155E75', 900: '#164E63'
+            }
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'ui-sans-serif', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial'] }
+        }
+      }
+    }
+  </script>
+  <style>
+    html{scroll-behavior:smooth}
+    .glass{backdrop-filter: blur(10px); background: rgba(255,255,255,0.6)}
+  </style>
+</head>
+<body class="font-sans bg-gradient-to-b from-brand-50 to-white text-slate-800">
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/80 backdrop-blur border-b">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-brand-600"><path d="M12 2C12 2 4 9 4 14.5C4 18.0899 6.91015 21 10.5 21C13.5376 21 16.0778 18.9939 16.7623 16.0892C17.1714 14.3574 16.906 13.0941 16.1195 11.7172C15.3331 10.3402 14.0158 8.8302 12 6.5C13.5 7.5 19.5 11.5 20 15.5C20.5 19.5 17 22 14 22" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <div class="text-lg font-extrabold tracking-tight">AquaSplit</div>
+          <div class="text-xs text-slate-500 -mt-0.5">Turning oceans into opportunities</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex gap-6 text-sm font-medium">
+        <a href="#problem" class="hover:text-brand-700">Problem</a>
+        <a href="#solution" class="hover:text-brand-700">Solution</a>
+        <a href="#features" class="hover:text-brand-700">Features</a>
+        <a href="#live" class="hover:text-brand-700">Live Info</a>
+        <a href="#downloads" class="hover:text-brand-700">Downloads</a>
+        <a href="#about" class="hover:text-brand-700">About</a>
+        <a href="#supporters" class="hover:text-brand-700">Supporters</a>
+      </nav>
+      <a href="#downloads" class="hidden sm:inline-flex items-center rounded-2xl px-4 py-2 bg-brand-600 text-white font-semibold shadow hover:bg-brand-700 transition">Get the App</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h1 class="text-4xl md:text-5xl font-black leading-tight">Salt from the sea, <span class="text-brand-700">sustainably</span>.</h1>
+        <p class="mt-5 text-lg text-slate-600">AquaSplit is a smart monitoring platform for energy‑efficient salt extraction. Track motor efficiency, power, and production in one clean dashboard.</p>
+        <div class="mt-7 flex gap-3">
+          <a href="#downloads" class="rounded-2xl px-5 py-3 bg-brand-600 text-white font-semibold shadow hover:bg-brand-700 transition">Download</a>
+          <a href="#problem" class="rounded-2xl px-5 py-3 bg-white shadow border font-semibold hover:shadow-md transition">Learn more</a>
+        </div>
+      </div>
+      <div class="relative">
+        <div class="glass rounded-3xl p-6 shadow-xl border">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-white p-5 shadow border">
+              <div class="text-sm text-slate-500">Motor Efficiency</div>
+              <div class="mt-2 text-3xl font-extrabold" id="motorEff">85%</div>
+              <div class="mt-2 w-full bg-slate-200 rounded-full h-2">
+                <div id="effBar" class="h-2 rounded-full bg-brand-600" style="width:85%"></div>
+              </div>
+            </div>
+            <div class="rounded-2xl bg-white p-5 shadow border">
+              <div class="text-sm text-slate-500">Salt Extracted (Total)</div>
+              <div class="mt-2 text-3xl font-extrabold"><span id="saltTotal">1,200</span> kg</div>
+            </div>
+            <div class="rounded-2xl bg-white p-5 shadow border">
+              <div class="text-sm text-slate-500">Salt Extracted Today</div>
+              <div class="mt-2 text-3xl font-extrabold"><span id="saltToday">180</span> kg</div>
+            </div>
+            <div class="rounded-2xl bg-white p-5 shadow border">
+              <div class="text-sm text-slate-500">Motor Power</div>
+              <div class="mt-2 text-3xl font-extrabold"><span id="motorPower">75</span> kW</div>
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">*Demo data shown. Hook to your sensors/API for live values.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem" class="py-16 bg-white border-t">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Problem</h2>
+      <p class="mt-4 text-slate-700 leading-relaxed">Coastal regions face increasing water stress while industries rely on mined salt. Traditional evaporation and extraction systems suffer from high energy costs, poor visibility of performance, and lack of real‑time metrics. Without continuous monitoring, motors run inefficiently, wasting power and reducing yield.</p>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution" class="py-16 bg-gradient-to-br from-brand-50 to-white">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Our Solution</h2>
+      <p class="mt-4 text-slate-700">AquaSplit provides a live dashboard that tracks <span class="font-semibold">motor efficiency</span>, <span class="font-semibold">motor power</span>, and <span class="font-semibold">salt output</span> (total & daily). Alerts and trends help operators optimize energy use and maximize yield.</p>
+      <ul class="mt-6 grid md:grid-cols-2 gap-4 text-slate-700">
+        <li class="p-4 rounded-2xl bg-white shadow border"><span class="font-semibold">Smart telemetry:</span> connect PLC/Arduino/ESP32 or cloud API.</li>
+        <li class="p-4 rounded-2xl bg-white shadow border"><span class="font-semibold">Efficiency analytics:</span> spot drops, plan maintenance.</li>
+        <li class="p-4 rounded-2xl bg-white shadow border"><span class="font-semibold">Production tracking:</span> total & per‑day salt output.</li>
+        <li class="p-4 rounded-2xl bg-white shadow border"><span class="font-semibold">Reports:</span> export CSV/PDF for audits.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="py-16 bg-white border-y">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Key Features</h2>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Motor Efficiency</h3>
+          <p class="mt-2 text-slate-600">Live % with color status and history.</p>
+        </div>
+        <div class="rounded-2xl border p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Salt Extracted</h3>
+          <p class="mt-2 text-slate-600">Cumulative production by batch/site.</p>
+        </div>
+        <div class="rounded-2xl border p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Daily Output</h3>
+          <p class="mt-2 text-slate-600">Per‑day yield to track progress.</p>
+        </div>
+        <div class="rounded-2xl border p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Motor Power</h3>
+          <p class="mt-2 text-slate-600">Current kW, energy cost estimates.</p>
+        </div>
+        <div class="rounded-2xl border p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Alerts & Reports</h3>
+          <p class="mt-2 text-slate-600">Email/SMS alerts, exportable logs.</p>
+        </div>
+        <div class="rounded-2xl border p-6 shadow-sm">
+          <h3 class="font-bold text-lg">Multi‑platform</h3>
+          <p class="mt-2 text-slate-600">Web, Windows, macOS, Android, iOS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE INFO (demo) -->
+  <section id="live" class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Real‑Time Info (Demo)</h2>
+      <p class="mt-3 text-slate-600">This block simulates incoming telemetry every 3 seconds. Replace the script with your API calls.</p>
+      <div class="mt-6 grid md:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white p-6 border shadow-sm">
+          <div class="text-sm text-slate-500">Motor Efficiency</div>
+          <div class="mt-2 text-3xl font-extrabold" id="liveEff">—</div>
+        </div>
+        <div class="rounded-2xl bg-white p-6 border shadow-sm">
+          <div class="text-sm text-slate-500">Salt Extracted (kg)</div>
+          <div class="mt-2 text-3xl font-extrabold" id="liveSalt">—</div>
+        </div>
+        <div class="rounded-2xl bg-white p-6 border shadow-sm">
+          <div class="text-sm text-slate-500">Today (kg)</div>
+          <div class="mt-2 text-3xl font-extrabold" id="liveToday">—</div>
+        </div>
+        <div class="rounded-2xl bg-white p-6 border shadow-sm">
+          <div class="text-sm text-slate-500">Motor Power (kW)</div>
+          <div class="mt-2 text-3xl font-extrabold" id="livePower">—</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="downloads" class="py-16 bg-white border-y">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Downloads</h2>
+      <p class="mt-3 text-slate-600">Choose your platform. Replace the <span class="font-semibold">#</span> links with your real files in the <code>/releases</code> section of GitHub.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="#" class="group rounded-2xl border p-5 hover:shadow-md transition">
+          <div class="text-sm text-slate-500">Windows</div>
+          <div class="text-xl font-bold">AquaSplit Setup.exe</div>
+          <div class="text-xs text-slate-500 group-hover:text-brand-700">Download</div>
+        </a>
+        <a href="#" class="group rounded-2xl border p-5 hover:shadow-md transition">
+          <div class="text-sm text-slate-500">macOS</div>
+          <div class="text-xl font-bold">AquaSplit.dmg</div>
+          <div class="text-xs text-slate-500 group-hover:text-brand-700">Download</div>
+        </a>
+        <a href="#" class="group rounded-2xl border p-5 hover:shadow-md transition">
+          <div class="text-sm text-slate-500">Android</div>
+          <div class="text-xl font-bold">AquaSplit.apk</div>
+          <div class="text-xs text-slate-500 group-hover:text-brand-700">Download</div>
+        </a>
+        <a href="#" class="group rounded-2xl border p-5 hover:shadow-md transition">
+          <div class="text-sm text-slate-500">iOS</div>
+          <div class="text-xl font-bold">TestFlight Invite</div>
+          <div class="text-xs text-slate-500 group-hover:text-brand-700">Open</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY / REPORTS -->
+  <section class="py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Project Photos & Reports</h2>
+      <p class="mt-3 text-slate-600">Add images of prototypes, field tests, and PDF reports. Link evidence of government usage or datasets here.</p>
+      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="aspect-[4/3] rounded-2xl bg-slate-200 border"></div>
+        <div class="aspect-[4/3] rounded-2xl bg-slate-200 border"></div>
+        <div class="aspect-[4/3] rounded-2xl bg-slate-200 border"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="py-16 bg-white border-t">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl md:text-4xl font-extrabold">About Us</h
